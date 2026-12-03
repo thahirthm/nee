@@ -102,14 +102,11 @@ function ShilpaSevaPage() {
                   </div>
                   <div className="space-y-6 text-lg md:text-xl text-primary-foreground/90 leading-relaxed">
                     <p>
-                      A future where every floor creates a memorable first impression, welcomes new beginnings, and brings cherished memories back to life — while every craftsman builds a life of dignity.
-                    </p>
-                    <p>
-                      We want every trainee to leave with more than a skill. We want them to leave with confidence. With dignity. With the ability to support their family. With the desire to help someone else in return.
+                      A platform where anyone—regardless of where they start—is trained and chiselled into a skilled, confident craftsman able to support a family in dignity and pass the knowledge forward.
                     </p>
                     <div className="pt-6 border-t border-white/10 mt-8">
                       <p className="font-medium text-gold italic text-xl md:text-2xl">
-                        "Knowledge should never stop with one person. It should be passed forward."
+                        "Knowledge should never stop with one person; it should be passed forward."
                       </p>
                     </div>
                   </div>
@@ -126,7 +123,7 @@ function ShilpaSevaPage() {
                     <h3 className="font-serif text-2xl md:text-3xl text-primary">Our Mission</h3>
                   </div>
                   <p className="text-muted-foreground text-lg leading-relaxed">
-                    We create and restore floors that make memorable first impressions, welcome new beginnings, and revive cherished memories — while developing craftsmen of trust and building livelihoods of dignity.
+                    To chisel raw willingness into mastery. Bring the discipline, and we provide the training, machinery, materials, marketing, and administration—shaping confident craftsmen who leave with more than a skill: a dignified livelihood, the ability to support their family, and the drive to uplift others.
                   </p>
                 </div>
 
@@ -135,11 +132,23 @@ function ShilpaSevaPage() {
                     <div className="h-10 w-10 rounded-sm bg-muted flex items-center justify-center">
                       <Shield className="h-5 w-5 text-gold" />
                     </div>
-                    <h3 className="font-serif text-2xl md:text-3xl text-primary">Our Promise</h3>
+                    <h3 className="font-serif text-2xl md:text-3xl text-primary">Shared Promise</h3>
                   </div>
                   <p className="text-muted-foreground text-lg leading-relaxed">
-                    Floors that impress, welcome, and bring cherished memories back to life. Craftsmen who earn trust and build dignity.
+                    Floors that impress, welcome, and revive cherished memories delivered by trusted craftsmen who build dignity for themselves and others.
                   </p>
+                  <ul className="mt-6 space-y-4">
+                    {[
+                      { who: "Customer", text: "Exceptional work by craftsmen chiselled to a strict standard, backed by guaranteed continuity." },
+                      { who: "Craftsman", text: "Arrive willing; get chiselled into skill; leave dignified and pass it forward." },
+                      { who: "Industry", text: "Immediate replacement for every departing technician, ensuring the craft never stops and knowledge never dies with one person." },
+                    ].map((p) => (
+                      <li key={p.who} className="flex gap-3 text-muted-foreground leading-relaxed">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                        <span><strong className="font-semibold text-primary">{p.who}:</strong> {p.text}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 

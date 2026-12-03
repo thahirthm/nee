@@ -49,6 +49,7 @@ const NAV = [
   },
   // { label: "Knowledge Hub", href: "/knowledge-hub" },
   { label: "Gallery ", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
   // { label: "Capability Statement", href: "/capability-statement" },
   { label: "Shilpa Seva Foundation", href: "/shilpa-seva-foundation" },
   { label: "Contact", href: "/contact" },

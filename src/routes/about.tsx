@@ -192,7 +192,7 @@ function VisionMission() {
             </div>
             <h3 className="mt-6 font-serif text-2xl text-primary">Our Vision</h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              A future where every floor creates a memorable first impression, welcomes new beginnings, and brings cherished memories back to life — while every craftsman builds a life of dignity.
+              A future where every floor sparks a memorable first impression, welcomes new beginnings, and revives cherished memories crafted by hands chiselled for a life of dignity.
             </p>
           </div>
 
@@ -204,7 +204,7 @@ function VisionMission() {
               Our Mission
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              To Create and restore floors that consistently exceed expectations make memorable first impressions, welcome new beginnings, and revive cherished memories — while developing craftsmen of trust and building livelihoods of dignity.
+              To create and restore floors beyond expectation while chiselling craftsmen of trust, one pair of hands at a time.
             </p>
           </div>
 
@@ -216,7 +216,7 @@ function VisionMission() {
               Shared Promise
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              Floors that impress, welcome, and bring cherished memories back to life. Craftsmen who earn trust and build dignity.
+              Floors that impress, welcome, and revive cherished memories delivered by trusted craftsmen who build dignity for themselves and others.
             </p>
           </div>
         </div>
