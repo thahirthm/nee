@@ -14,27 +14,30 @@ export const Route = createFileRoute("/services/$serviceId")({
     if (!service) throw new Error("Service not found");
     return { service };
   },
-  head: ({ context }: any) => ({
-    meta: [
-      { title: `${context.service.t} — NKE Floors` },
-      {
-        name: "description",
-        content: `${context.service.long} Learn more about our professional restoration service.`,
-      },
-      {
-        property: "og:title",
-        content: `${context.service.t} — NKE Floors`,
-      },
-      {
-        property: "og:description",
-        content: context.service.d,
-      },
-      { property: "og:url", content: `/services/${context.service.id}` },
-    ],
-    links: [
-      { rel: "canonical", href: `/services/${context.service.id}` },
-    ],
-  }),
+  head: ({ params }) => {
+    const service = SERVICES.find((s) => s.id === params.serviceId);
+    if (!service) return { meta: [{ title: "Services — NKE Floors" }] };
+    const context = { service };
+    return {
+      meta: [
+        { title: `${context.service.t} — NKE Floors` },
+        {
+          name: "description",
+          content: `${context.service.long} Learn more about our professional restoration service.`,
+        },
+        {
+          property: "og:title",
+          content: `${context.service.t} — NKE Floors`,
+        },
+        {
+          property: "og:description",
+          content: context.service.d,
+        },
+        { property: "og:url", content: `/services/${context.service.id}` },
+      ],
+      links: [{ rel: "canonical", href: `/services/${context.service.id}` }],
+    };
+  },
   component: Page,
 });
 
@@ -66,7 +69,7 @@ function Page() {
 }
 
 /* ============ SERVICE DETAILS ============ */
-function ServiceDetails({ service }: { service: typeof SERVICES[0] }) {
+function ServiceDetails({ service }: { service: (typeof SERVICES)[0] }) {
   return (
     <section className="py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-12 gap-16">
@@ -81,10 +84,7 @@ function ServiceDetails({ service }: { service: typeof SERVICES[0] }) {
           />
 
           <div className="mt-12">
-            <SectionHeader
-              eyebrow="Service Overview"
-              title="What's Included"
-            />
+            <SectionHeader eyebrow="Service Overview" title="What's Included" />
 
             <div className="mt-10 space-y-6">
               <p className="text-muted-foreground leading-relaxed text-lg">
@@ -142,7 +142,8 @@ function ServiceDetails({ service }: { service: typeof SERVICES[0] }) {
                 Ready to Get Started?
               </h3>
               <p className="mt-3 text-sm text-muted-foreground">
-                Schedule a free consultation with our specialists to discuss your project.
+                Schedule a free consultation with our specialists to discuss
+                your project.
               </p>
               <Link
                 to="/contact"
@@ -159,7 +160,7 @@ function ServiceDetails({ service }: { service: typeof SERVICES[0] }) {
 }
 
 /* ============ SERVICE BENEFITS ============ */
-function ServiceBenefits({ service }: { service: typeof SERVICES[0] }) {
+function ServiceBenefits({ service }: { service: (typeof SERVICES)[0] }) {
   const benefits = [
     {
       t: "Premium Quality",
@@ -212,7 +213,11 @@ function ServiceBenefits({ service }: { service: typeof SERVICES[0] }) {
 function ServiceGallery() {
   const gallery = [
     { img: projectHotel, title: "Hotel Restoration", desc: "Ballroom marble" },
-    { img: projectHotel, title: "Corporate Office", desc: "Lobby transformation" },
+    {
+      img: projectHotel,
+      title: "Corporate Office",
+      desc: "Lobby transformation",
+    },
     { img: projectHotel, title: "Residential", desc: "Villa floors" },
     { img: projectHotel, title: "Commercial", desc: "High-traffic areas" },
   ];
@@ -220,10 +225,7 @@ function ServiceGallery() {
   return (
     <section className="py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <SectionHeader
-          eyebrow="Gallery"
-          title="Before & After Results"
-        />
+        <SectionHeader eyebrow="Gallery" title="Before & After Results" />
 
         <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {gallery.map((g, i) => (
@@ -257,11 +259,11 @@ function ServiceGallery() {
 function RelatedServices({
   currentService,
 }: {
-  currentService: typeof SERVICES[0];
+  currentService: (typeof SERVICES)[0];
 }) {
   const related = SERVICES.filter((s) => s.id !== currentService.id).slice(
     0,
-    3
+    3,
   );
 
   return (
@@ -299,7 +301,7 @@ function RelatedServices({
 }
 
 /* ============ SERVICE INQUIRY ============ */
-function ServiceInquiry({ service }: { service: typeof SERVICES[0] }) {
+function ServiceInquiry({ service }: { service: (typeof SERVICES)[0] }) {
   return (
     <section id="contact" className="py-20 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 text-center">
@@ -307,7 +309,8 @@ function ServiceInquiry({ service }: { service: typeof SERVICES[0] }) {
           Interested in {service.t}?
         </h2>
         <p className="mt-6 text-lg text-primary-foreground/75 max-w-2xl mx-auto">
-          Let's discuss how we can help restore and enhance your surfaces. Contact us for a free, no-obligation quote.
+          Let's discuss how we can help restore and enhance your surfaces.
+          Contact us for a free, no-obligation quote.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <a
@@ -334,7 +337,8 @@ function ServiceTagline() {
     <section className="py-20 lg:py-28 bg-muted/30 border-t border-border text-center">
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-primary leading-tight italic">
-          "Every floor you give us the opportunity to polish, helps us polish a life."
+          "Every floor you give us the opportunity to polish, helps us polish a
+          life."
         </h2>
       </div>
     </section>

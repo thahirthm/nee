@@ -3,6 +3,9 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 // Always call the backend directly — no proxy needed since the server accepts cross-origin requests
 export const API_BASE_URL = "https://admin.nkefloor.com/api";
 
+// Public address of the site, used for canonical links, sitemap and social tags.
+export const SITE_URL = "https://www.nkefloors.com";
+
 /* ==================== INTERFACES ==================== */
 
 export interface BlogCategory {
@@ -112,6 +115,19 @@ async function safeJson(res: Response): Promise<any> {
   }
 }
 
+/** Strip HTML tags and collapse whitespace. Entities are left encoded. */
+export function stripTags(html: string): string {
+  return html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** HTML-safe plain-text teaser of at most `max` characters, cut at a word. */
+function makeExcerpt(html: string, max = 320): string {
+  const text = stripTags(html);
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/&[a-z#0-9]*$/i, "") + "…";
+}
+
 /* ==================== API FUNCTIONS ==================== */
 
 export async function getBlogCategories(): Promise<BlogCategory[]> {
@@ -135,12 +151,19 @@ export async function getBlogs(category?: string | number): Promise<BlogPost[]> 
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data)) return [];
-    return data.map((item: any) => ({
-      ...item,
-      excerpt: item.short_description || "",
-      category: item.category || null,
-      author: item.author || "NKE Floorcare Team",
-    }));
+    // The list endpoint returns each article's full body (twice). List views only
+    // show a 3-line teaser, so keep a short excerpt: this keeps prerendered pages
+    // small and stops every article's text being repeated on the home/blog pages.
+    return data.map(({ text: _text, ...item }: any) => {
+      const excerpt = makeExcerpt(item.short_description || "");
+      return {
+        ...item,
+        short_description: excerpt,
+        excerpt,
+        category: item.category || null,
+        author: item.author || "NKE Floorcare Team",
+      };
+    });
   } catch {
     return [];
   }

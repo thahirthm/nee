@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -75,8 +76,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   },
 );
 
+// Apply each route's head() title and description to the document after
+// in-app navigation. Prerendered pages already have them in their HTML.
+function useDocumentHead() {
+  const router = useRouter();
+  useEffect(() => {
+    const apply = () => {
+      const meta = router.state.matches.flatMap(
+        (m: any) => (m.meta ?? []) as Record<string, string>[],
+      );
+      const title = [...meta].reverse().find((t) => t?.title)?.title;
+      if (title) document.title = title;
+      const description = [...meta].reverse().find((t) => t?.name === "description")?.content;
+      if (description) {
+        let tag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+        if (!tag) {
+          tag = document.createElement("meta");
+          tag.name = "description";
+          document.head.appendChild(tag);
+        }
+        tag.content = description;
+      }
+    };
+    apply();
+    return router.subscribe("onResolved", apply);
+  }, [router]);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useDocumentHead();
 
   return (
     <QueryClientProvider client={queryClient}>

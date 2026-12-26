@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import {
   Calendar,
   User,
@@ -13,19 +13,54 @@ import {
 import { Header } from "@/components/site/Header";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { Link } from "@tanstack/react-router";
-import { useBlogDetailQuery, useBlogsQuery, type BlogPost } from "@/lib/api";
+import {
+  SITE_URL,
+  getBlogById,
+  stripTags,
+  useBlogDetailQuery,
+  useBlogsQuery,
+  type BlogPost,
+} from "@/lib/api";
+
+function toPlainText(html: string) {
+  return stripTags(html)
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
 
 export const Route = createFileRoute("/blog/$postId")({
   beforeLoad: ({ params }) => {
     return { postId: params.postId };
   },
-  head: ({ params }: any) => ({
-    meta: [
-      { title: `Blog Article — NKE Floors` },
-      { name: "description", content: "Stone restoration insights and tips." },
-    ],
-    links: [{ rel: "canonical", href: `/blog/${params.postId}` }],
-  }),
+  loader: async ({ params, context }) => {
+    const post = await context.queryClient.ensureQueryData({
+      queryKey: ["blog", params.postId],
+      queryFn: () => getBlogById(params.postId),
+    });
+    if (!post) throw notFound();
+    return { post };
+  },
+  head: ({ params, loaderData }) => {
+    const post = loaderData?.post;
+    const url = `${SITE_URL}/blog/${params.postId}`;
+    if (!post) {
+      return { meta: [{ title: "Blog Article — NKE Floors" }] };
+    }
+    const description = toPlainText(post.short_description || post.excerpt || "").slice(0, 160);
+    return {
+      meta: [
+        { title: `${post.title} — NKE Floors` },
+        { name: "description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:title", content: post.title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: url },
+        ...(post.image ? [{ property: "og:image", content: post.image }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: Page,
 });
 
